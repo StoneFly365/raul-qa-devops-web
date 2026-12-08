@@ -26,6 +26,15 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-31H0FRYP04');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var m = a.href.match(/[?&]subject=([^&]*)/);
+    gtag('event', 'contacto_email', {
+      contacto_tipo: m ? decodeURIComponent(m[1]) : 'general',
+      transport_type: 'beacon'
+    });
+  });
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
